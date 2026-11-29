@@ -137,7 +137,7 @@ main{padding:12px;max-width:700px;margin:0 auto;padding-bottom:80px}
 <div class="btns"><button class="btn" id="pwOk">אישור</button><button class="btn gray" id="pwCancel">ביטול</button></div></div></div>
 <div id="ed" class="ov top" hidden><div class="dlg"><h3 id="edTitle"></h3>
 <label>שם</label><input type="text" id="edName" autocomplete="off">
-<div id="edMinWrap"><label>כמות מינימום (להשלמה)</label><input type="text" id="edMin" inputmode="numeric" autocomplete="off" placeholder="ללא" style="letter-spacing:normal;font-size:17px"></div>
+<div id="edMinWrap"><label>מינימום בדלפק</label><input type="text" id="edMin" inputmode="numeric" autocomplete="off" placeholder="ללא" style="letter-spacing:normal;font-size:17px"></div>
 <div id="edCatWrap"><label>קטגוריה</label><select id="edCat"></select></div>
 <div class="err" id="edErr"></div>
 <div class="btns"><button class="btn" id="edOk">שמור</button><button class="btn gray" id="edCancel">ביטול</button></div></div></div>
@@ -320,7 +320,7 @@ function viewWh(){
   return `<p class="sum">נשארו ${left} מתוך ${all.length} פריטים${nfn?` · ${nfn} לא נמצאו`:''}</p>`+cs.map(c=>{
     const its=c.items.filter(i=>i.need);
     return `<section class="cat"><h2><span>${esc(c.name)}</span><small>${its.filter(i=>!i.done&&!i.nf).length}/${its.length}</small></h2>`+
-    its.map(i=>i.nf?`<div class="item wh nf"><span class="name">${esc(i.t)}</span>${i.min?`<span class="mn">השלם ל-${i.min}</span>`:''}<span class="qty">${qtyLabel(i)}</span><span class="nftag">לא נמצא</span></div>`:`<div class="item wh${i.done?' done':''}" data-act="done" data-c="${c.id}" data-i="${i.id}"><span class="name">${esc(i.t)}</span>${i.min?`<span class="mn">השלם ל-${i.min}</span>`:''}<span class="qty">${qtyLabel(i)}</span>${i.done?'':`<button class="nfbtn" data-act="nf" data-c="${c.id}" data-i="${i.id}">לא מצאתי</button>`}</div>`).join('')+`</section>`}).join('');
+    its.map(i=>i.nf?`<div class="item wh nf"><span class="name">${esc(i.t)}</span>${i.min?`<span class="mn">בדלפק: ${i.min}</span>`:''}<span class="qty">${qtyLabel(i)}</span><span class="nftag">לא נמצא</span></div>`:`<div class="item wh${i.done?' done':''}" data-act="done" data-c="${c.id}" data-i="${i.id}"><span class="name">${esc(i.t)}</span>${i.min?`<span class="mn">בדלפק: ${i.min}</span>`:''}<span class="qty">${qtyLabel(i)}</span>${i.done?'':`<button class="nfbtn" data-act="nf" data-c="${c.id}" data-i="${i.id}">לא מצאתי</button>`}</div>`).join('')+`</section>`}).join('');
 }
 function viewMan(){
   if(sortDraft)return viewSort();
